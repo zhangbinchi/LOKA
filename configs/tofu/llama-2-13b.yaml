@@ -1,0 +1,31 @@
+alg_name: "LOKABinaryCodeBook"
+model_name: "meta-llama/Llama-2-13b-hf"
+cache_dir: ".cache"
+seed: 0
+device: 0
+
+unlearn_lr: 1e-5
+edit_lr: 1e-2
+update_lr: 1e-5
+unlearn_epochs: 5
+edit_epochs: 30
+update_epochs: 5
+warmup_ratio: 0.05
+gamma: 0.3
+
+inner_params:
+  - model.layers[37].mlp.up_proj.weight
+  - model.layers[37].mlp.down_proj.weight
+  - model.layers[38].mlp.up_proj.weight
+  - model.layers[38].mlp.down_proj.weight
+
+merge_freq: 1000
+merge_alg: "ties"
+norm_constraint: 1.0
+densities: 0.53
+weights: 1.0
+
+retrieve: true
+replay: false
+model_parallel: false
+use_chat_template: false
